@@ -1,0 +1,7 @@
+[build]
+  publish = "pointage-app"
+
+[[redirects]]
+  from = "/"
+  to = "/all-in-one.html"
+  status = 200

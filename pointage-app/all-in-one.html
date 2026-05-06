@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STR ALLAMI - Transport et Logistique</title>
+    <style>
+/* ═══════════════════════════════════════════
+   BNI AMIR — Gestion du Personnel v3
+   Design: Industrial Refined / Deep Navy + Amber
+   ═══════════════════════════════════════════ */
+
+:root {
+  --bg-base:        #f8f9fa;
+  --bg-surface:     #ffffff;
+  --bg-card:        #ffffff;
+  --bg-hover:       #eef2f6;
+  --border:         #d8dee7;
+  --border-light:   #e6ebf2;
+
+  --text-primary:   #1f2937;
+  --text-secondary: #4b5563;
+  --text-muted:     #6b7280;
+
+  --accent:         #0f3d7a;
+  --accent-soft:    rgba(15,61,122,.08);
+  --accent-dark:    #0c315e;
+
+  --green:          #2f7a4d;
+  --green-soft:     rgba(47,122,77,.12);
+  --green-bright:   #2f8f5b;
+
+  --red:            #7c1f2f;
+  --red-soft:       rgba(124,31,47,.12);
+  --red-bright:     #a02a3e;
+
+  --blue:           #0f3d7a;
+  --blue-soft:      rgba(15,61,122,.12);
+  --blue-bright:    #3b6bae;
+
+  --purple:         #7c3aed;
+  --purple-soft:    rgba(124,58,237,.12);
+  --purple-bright:  #a78bfa;
+
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  16px;
+  --radius-xl:  20px;
+
+  --shadow-sm:  0 1px 3px rgba(0,0,0,.4);
+  --shadow-md:  0 4px 16px rgba(0,0,0,.5);
+  --shadow-lg:  0 12px 40px rgba(0,0,0,.6);
+
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+  --transition:   all .18s cubic-bezier(.4,0,.2,1);
+}
+
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { font-size:15px; scroll-behavior:smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img.brand-logo {
+  width: 42px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.login-card,
+.app-header,
+.kpi-card,
+.employee-card,
+.modal,
+.salary-section,
+.summary-section,
+.add-emp-modal,
+.search-input,
+.upload-btn,
+.btn-secondary,
+.form-input,
+.calendar-grid .cal-day,
+.empty-icon {
+  background: var(--bg-surface);
+}
+
+.app-header {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-primary);
+}
+
+.header-company,
+.login-title,
+.empty-state h2,
+.kpi-value,
+.modal-info h2,
+.add-emp-title,
+.pointage-header h3 {
+  color: var(--text-primary);
+}
+
+.login-card {
+  box-shadow: 0 18px 50px rgba(31,45,71,.08);
+}
+
+.upload-btn,
+.btn-secondary,
+.form-input {
+  color: var(--text-primary);
+}
+
+.upload-btn {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+}
+
+.upload-btn:hover {
+  background: var(--bg-hover);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-dark);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(15,61,122,.18);
+}
+
+.btn-secondary {
+  background: var(--bg-surface);
+  border-color: var(--border);
+  color: var(--text-secondary);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.modal-overlay {
+  background: rgba(248,249,250,.92);
+}
+
+.login-logo .logo-mark,
+.logo-mark,
+.modal-avatar,
+.add-emp-icon,
+.kpi-icon {
+  background: var(--bg-hover);
+  color: var(--accent);
+}
+
+.header-sub,
+.login-sub,
+.empty-state p,
+.card-num,
+.modal-details span,
+.salary-unit,
+.salary-calc,
+.calc-formula,
+.summary-label,
+.filter-info,
+.calendar-legend {
+  color: var(--text-secondary);
+}
+
+.calendar-grid .cal-day {
+  border-color: var(--border);
+}
+
+.cal-day.today .day-num {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.kpi-card {
+  border-color: var(--border);
+}
+
+.employee-card {
+  border-color: var(--border);
+}
+
+.modal,
+.salary-section,
+.summary-section,
+.add-emp-modal {
+  border-color: var(--border);
+}
+
+.add-emp-icon {
+  border-color: rgba(15,61,122,.18);
+}
+
+.btn-add-emp {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn-add-emp:hover {
+  background: var(--accent-dark);
+}
+
+::-webkit-scrollbar { width:6px; height:6px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(--border); border-radius:99px; }
+::-webkit-scrollbar-thumb:hover { background:var(--text-muted); }
+
+/* ─── LOGIN ──────────────────────────────────── */
+.login-screen {
+  position:fixed; inset:0;
+  background: var(--bg-base);
+  background-image: radial-gradient(ellipse at 30% 20%, rgba(240,165,0,.06) 0%, transparent 60%),
+                    radial-gradient(ellipse at 70% 80%, rgba(31,111,235,.05) 0%, transparent 60%);
+  z-index:500;
+  display:flex; align-items:center; justify-content:center;
+  padding:1rem;
+}
+.login-card {
+  background:var(--bg-surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-xl);
+  padding:2.5rem 2rem;
+  width:100%; max-width:380px;
+  box-shadow:var(--shadow-lg);
+  display:flex; flex-direction:column; align-items:center;
+  animation:fadeUp .35s ease both;
+}
+.login-logo { margin-bottom:1rem; }
+.login-brand-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  display: block;
+  border-radius: 12px;
+}
+.login-title { font-family:var(--font-display); font-size:1.8rem; font-style:italic; color:var(--text-primary); margin-bottom:.25rem; }
+.login-sub { font-size:.78rem; color:var(--text-muted); letter-spacing:.06em; text-transform:uppercase; margin-bottom:2rem; text-align:center; }
+.login-form { width:100%; display:flex; flex-direction:column; gap:1rem; }
+.login-field { display:flex; flex-direction:column; gap:.4rem; }
+.login-error { font-size:.82rem; color:var(--red-bright); min-height:1.2rem; text-align:center; }
+.login-submit { width:100%; justify-content:center; margin-top:.25rem; }
+@keyframes shake {
+  0%,100% { transform:translateX(0); }
+  20%,60%  { transform:translateX(-6px); }
+  40%,80%  { transform:translateX(6px); }
+}
+.login-card.error { animation:shake .35s ease; }
+
+/* ─── HEADER ─────────────────────────────────── */
+.app-header {
+  position:sticky; top:0; z-index:100;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 1.5rem; height:64px;
+  background:var(--bg-surface);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(12px);
+  gap:1rem;
+}
+.header-left { display:flex; align-items:center; gap:14px; flex-shrink:0; }
+.logo-mark {
+  width:40px; height:40px;
+  background:var(--accent); color:#0d1117;
+  font-family:var(--font-display); font-size:13px; font-weight:700; letter-spacing:.05em;
+  border-radius:var(--radius-sm); display:grid; place-items:center; flex-shrink:0;
+}
+.header-titles { display:flex; flex-direction:column; gap:1px; }
+.header-company { font-family:var(--font-display); font-size:1.05rem; color:var(--text-primary); letter-spacing:.02em; }
+.header-sub { font-size:.7rem; color:var(--text-muted); letter-spacing:.08em; text-transform:uppercase; }
+.header-right { display:flex; align-items:center; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+
+.month-badge {
+  font-size:.78rem; font-weight:500; color:var(--accent);
+  background:var(--accent-soft); border:1px solid rgba(240,165,0,.25);
+  padding:4px 12px; border-radius:99px; letter-spacing:.04em; white-space:nowrap;
+}
+.upload-btn {
+  display:inline-flex; align-items:center; gap:6px;
+  padding:7px 14px;
+  background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-md);
+  font-family:var(--font-body); font-size:.82rem; font-weight:500;
+  color:var(--text-secondary); cursor:pointer; transition:var(--transition); white-space:nowrap;
+}
+.upload-btn:hover { background:var(--bg-hover); color:var(--text-primary); border-color:var(--accent); color:var(--accent); }
+.export-btn { color:var(--green-bright) !important; border-color:rgba(46,160,67,.3) !important; }
+.export-btn:hover { background:var(--green-soft) !important; border-color:var(--green-bright) !important; }
+.save-btn { color:var(--blue-bright) !important; border-color:rgba(31,111,235,.3) !important; }
+.save-btn:hover { background:var(--blue-soft) !important; border-color:var(--blue-bright) !important; }
+.logout-btn { padding:7px 10px; }
+.logout-btn:hover { color:var(--red-bright); border-color:var(--red); background:var(--red-soft); }
+
+.btn-add-emp {
+  display:inline-flex; align-items:center; gap:7px;
+  padding:7px 14px;
+  background:var(--accent); color:#0d1117;
+  font-family:var(--font-body); font-size:.82rem; font-weight:600;
+  border:none; border-radius:var(--radius-md); cursor:pointer; transition:var(--transition); white-space:nowrap;
+}
+.btn-add-emp:hover { background:var(--accent-dark); transform:translateY(-1px); box-shadow:0 4px 16px rgba(240,165,0,.3); }
+
+/* ─── MAIN ───────────────────────────────────── */
+.app-main { max-width:1200px; margin:0 auto; padding:2rem 1.5rem 4rem; }
+
+/* ─── EMPTY STATE ────────────────────────────── */
+.empty-state {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:1rem; min-height:60vh; text-align:center;
+}
+.empty-icon {
+  width:100px; height:100px; background:var(--bg-surface);
+  border:1px solid var(--border); border-radius:var(--radius-xl);
+  display:grid; place-items:center; color:var(--text-muted); margin-bottom:.5rem;
+}
+.empty-state h2 { font-family:var(--font-display); font-size:1.5rem; color:var(--text-primary); }
+.empty-state p { color:var(--text-secondary); font-size:.92rem; line-height:1.7; }
+
+/* ─── KPI CARDS ──────────────────────────────── */
+.kpi-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
+  gap:1rem;
+  margin-bottom:1.8rem;
+}
+.kpi-card {
+  background:var(--bg-surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:1.2rem 1.4rem;
+  display:flex; flex-direction:column; gap:.6rem;
+  position:relative; overflow:hidden;
+  transition:var(--transition);
+  animation:fadeUp .3s ease both;
+}
+.kpi-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  border-radius:var(--radius-lg) var(--radius-lg) 0 0;
+}
+.kpi-card.kpi-total::before  { background:var(--accent); }
+.kpi-card.kpi-active::before { background:var(--green-bright); }
+.kpi-card.kpi-pay::before    { background:var(--blue-bright); }
+.kpi-card.kpi-sections::before { background:var(--purple-bright); }
+.kpi-icon {
+  width:36px; height:36px; border-radius:var(--radius-md);
+  display:grid; place-items:center; flex-shrink:0;
+}
+.kpi-card.kpi-total  .kpi-icon { background:var(--accent-soft); color:var(--accent); }
+.kpi-card.kpi-active .kpi-icon { background:var(--green-soft); color:var(--green-bright); }
+.kpi-card.kpi-pay    .kpi-icon { background:var(--blue-soft); color:var(--blue-bright); }
+.kpi-card.kpi-sections .kpi-icon { background:var(--purple-soft); color:var(--purple-bright); }
+.kpi-label { font-size:.72rem; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:var(--text-muted); }
+.kpi-value { font-family:var(--font-display); font-size:2rem; font-style:italic; line-height:1; }
+.kpi-card.kpi-total  .kpi-value { color:var(--accent); }
+.kpi-card.kpi-active .kpi-value { color:var(--green-bright); }
+.kpi-card.kpi-pay    .kpi-value { color:var(--blue-bright); font-size:1.4rem; }
+.kpi-card.kpi-sections .kpi-value { color:var(--purple-bright); }
+.kpi-sub { font-size:.74rem; color:var(--text-muted); }
+
+/* ─── TOOLBAR ────────────────────────────────── */
+.toolbar {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:1rem; margin-bottom:1.6rem; flex-wrap:wrap;
+}
+.search-wrap { position:relative; flex:1; min-width:200px; max-width:420px; }
+.search-icon { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--text-muted); pointer-events:none; }
+.search-input {
+  width:100%; padding:10px 36px 10px 38px;
+  background:var(--bg-surface); border:1px solid var(--border); border-radius:var(--radius-md);
+  color:var(--text-primary); font-family:var(--font-body); font-size:.9rem; outline:none; transition:var(--transition);
+}
+.search-input::placeholder { color:var(--text-muted); }
+.search-input:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+.search-clear {
+  position:absolute; right:10px; top:50%; transform:translateY(-50%);
+  background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:.85rem;
+  padding:2px 4px; border-radius:4px; transition:var(--transition);
+}
+.search-clear:hover { color:var(--text-primary); }
+.filter-info { font-size:.8rem; color:var(--text-muted); white-space:nowrap; }
+
+/* ─── SECTION ────────────────────────────────── */
+.section-block { margin-bottom:2rem; animation:fadeUp .3s ease both; }
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(12px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.section-title { display:flex; align-items:center; gap:10px; margin-bottom:1rem; }
+.section-title-text { font-size:.7rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--text-muted); }
+.section-count { font-size:.7rem; background:var(--bg-card); border:1px solid var(--border); color:var(--text-muted); padding:2px 8px; border-radius:99px; }
+.section-line { flex:1; height:1px; background:var(--border-light); }
+
+/* ─── EMPLOYEE GRID ──────────────────────────── */
+.employees-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:.75rem; }
+.employee-card {
+  display:flex; align-items:center; gap:12px;
+  padding:14px 16px;
+  background:var(--bg-surface); border:1px solid var(--border); border-radius:var(--radius-md);
+  cursor:pointer; transition:var(--transition); position:relative; overflow:hidden;
+}
+.employee-card::before {
+  content:''; position:absolute; left:0; top:0; bottom:0; width:3px;
+  background:var(--accent); opacity:0; transition:var(--transition);
+}
+.employee-card:hover { background:var(--bg-hover); border-color:var(--accent); transform:translateY(-1px); box-shadow:var(--shadow-md); }
+.employee-card:hover::before { opacity:1; }
+.card-avatar {
+  width:40px; height:40px; border-radius:50%;
+  background:var(--bg-card); border:1.5px solid var(--border);
+  display:grid; place-items:center;
+  font-family:var(--font-display); font-size:1rem; color:var(--accent);
+  flex-shrink:0; font-style:italic;
+}
+.employee-card.is-new .card-avatar { border-color:var(--accent); background:var(--accent-soft); }
+.card-info { flex:1; min-width:0; }
+.card-name { font-size:.88rem; font-weight:500; color:var(--text-primary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.card-num { font-size:.72rem; color:var(--text-muted); margin-top:1px; }
+.card-new-badge { font-size:.65rem; font-weight:700; background:var(--accent-soft); color:var(--accent); border:1px solid rgba(240,165,0,.3); padding:1px 6px; border-radius:99px; margin-left:4px; vertical-align:middle; }
+.card-arrow { color:var(--text-muted); transition:var(--transition); flex-shrink:0; }
+.employee-card:hover .card-arrow { color:var(--accent); transform:translateX(3px); }
+
+/* ─── BUTTONS ────────────────────────────────── */
+.btn-primary {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:10px 22px; background:var(--accent); color:#0d1117;
+  font-family:var(--font-body); font-size:.88rem; font-weight:600;
+  border-radius:var(--radius-md); cursor:pointer; transition:var(--transition);
+  border:none; text-decoration:none;
+}
+.btn-primary:hover { background:var(--accent-dark); transform:translateY(-1px); box-shadow:0 4px 16px rgba(240,165,0,.3); }
+.btn-secondary {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:10px 22px;
+  background:var(--bg-card); border:1px solid var(--border);
+  color:var(--text-secondary); font-family:var(--font-body); font-size:.88rem; font-weight:500;
+  border-radius:var(--radius-md); cursor:pointer; transition:var(--transition);
+}
+.btn-secondary:hover { background:var(--bg-hover); color:var(--text-primary); }
+
+/* ─── MODAL ──────────────────────────────────── */
+.modal-overlay {
+  position:fixed; inset:0;
+  background:rgba(13,17,23,.8); backdrop-filter:blur(6px);
+  z-index:200; display:flex; align-items:center; justify-content:center;
+  padding:1rem; opacity:0; pointer-events:none; transition:opacity .2s ease;
+}
+.modal-overlay.active { opacity:1; pointer-events:all; }
+.modal {
+  background:var(--bg-surface); border:1px solid var(--border);
+  border-radius:var(--radius-xl); width:100%; max-width:640px;
+  max-height:90vh; overflow-y:auto; padding:2rem;
+  position:relative;
+  transform:translateY(16px) scale(.98);
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:var(--shadow-lg);
+}
+.modal-overlay.active .modal { transform:translateY(0) scale(1); }
+.modal-close {
+  position:absolute; top:1.2rem; right:1.2rem;
+  background:var(--bg-card); border:1px solid var(--border); border-radius:50%;
+  width:34px; height:34px; display:grid; place-items:center;
+  cursor:pointer; color:var(--text-secondary); transition:var(--transition);
+}
+.modal-close:hover { background:var(--red-soft); border-color:var(--red); color:var(--red-bright); }
+.modal-header { display:flex; align-items:flex-start; gap:16px; margin-bottom:1.8rem; }
+.modal-avatar {
+  width:56px; height:56px; border-radius:50%;
+  background:var(--bg-card); border:2px solid var(--accent);
+  display:grid; place-items:center;
+  font-family:var(--font-display); font-size:1.4rem; color:var(--accent);
+  flex-shrink:0; font-style:italic;
+}
+.modal-info { flex:1; }
+.modal-info h2 { font-family:var(--font-display); font-size:1.3rem; color:var(--text-primary); line-height:1.3; margin-bottom:4px; }
+.modal-fonction {
+  display:inline-block; font-size:.72rem; font-weight:600; letter-spacing:.07em; text-transform:uppercase;
+  background:var(--accent-soft); color:var(--accent); border:1px solid rgba(240,165,0,.2);
+  padding:2px 10px; border-radius:99px; margin-bottom:8px;
+}
+.modal-details { display:flex; gap:1rem; flex-wrap:wrap; }
+.modal-details span { font-size:.78rem; color:var(--text-muted); }
+
+/* ─── SALARY SECTION ─────────────────────────── */
+.salary-section {
+  background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-md);
+  padding:1.2rem 1.4rem; margin-bottom:1.5rem;
+}
+.bank-rib-section {
+  background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-md);
+  padding:1.2rem 1.4rem; margin-bottom:1.5rem;
+}
+.field-label { display:block; font-size:.72rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--text-muted); margin-bottom:.6rem; }
+.req { color:var(--red-bright); }
+.salary-input-row { display:flex; align-items:center; gap:10px; margin-bottom:.8rem; }
+.salary-unit { font-size:.8rem; color:var(--text-muted); white-space:nowrap; }
+.salary-calc { font-size:.85rem; color:var(--text-secondary); }
+.salary-calc strong { color:var(--accent); font-size:1rem; }
+.calc-rule { font-size:.72rem; color:var(--text-muted); margin-left:4px; }
+
+/* ─── FORM INPUT (shared) ────────────────────── */
+.form-input {
+  width:100%; padding:9px 14px;
+  background:var(--bg-surface); border:1px solid var(--border); border-radius:var(--radius-sm);
+  color:var(--text-primary); font-family:var(--font-body); font-size:.9rem;
+  outline:none; transition:var(--transition);
+}
+.form-input::placeholder { color:var(--text-muted); }
+.form-input:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+.form-select { cursor:pointer; }
+.form-select option { background:var(--bg-card); color:var(--text-primary); }
+
+/* ─── POINTAGE SECTION ───────────────────────── */
+.pointage-section { margin-bottom:1.5rem; }
+.pointage-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:.8rem; }
+.pointage-header h3 { font-family:var(--font-display); font-size:1rem; color:var(--text-primary); font-style:italic; }
+.month-nav {
+  background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-sm);
+  width:32px; height:32px; display:grid; place-items:center;
+  cursor:pointer; color:var(--text-secondary); font-size:1.2rem; transition:var(--transition);
+}
+.month-nav:hover { background:var(--bg-hover); border-color:var(--accent); color:var(--accent); }
+.calendar-legend { display:flex; gap:1.2rem; margin-bottom:.8rem; font-size:.74rem; color:var(--text-muted); }
+.legend-khdm { color:var(--green-bright); }
+.legend-mk { color:var(--red-bright); }
+.calendar-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }
+.cal-dow { text-align:center; font-size:.65rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--text-muted); padding:4px 0; }
+.cal-day {
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+  padding:5px 2px 4px; background:var(--bg-card); border:1px solid var(--border);
+  border-radius:var(--radius-sm); min-height:62px; gap:3px; transition:var(--transition);
+}
+.cal-day.empty { background:transparent; border-color:transparent; pointer-events:none; }
+.cal-day.today .day-num { background:var(--accent); color:#0d1117; border-radius:50%; width:22px; height:22px; display:grid; place-items:center; }
+.day-num { font-size:.8rem; font-weight:500; color:var(--text-secondary); line-height:1; }
+.cal-day.khdm   { background:var(--green-soft); border-color:rgba(46,160,67,.35); }
+.cal-day.absent { background:var(--red-soft);   border-color:rgba(218,54,51,.35); }
+.day-btns { display:flex; gap:2px; width:100%; }
+.day-btn {
+  flex:1; padding:3px 2px; border:1px solid var(--border); border-radius:4px;
+  font-family:var(--font-body); font-size:.6rem; font-weight:600;
+  cursor:pointer; transition:var(--transition); line-height:1.2; text-align:center;
+}
+.day-btn.btn-khdm { background:var(--green-soft); border-color:rgba(46,160,67,.3); color:var(--green-bright); }
+.day-btn.btn-khdm:hover,.cal-day.khdm .day-btn.btn-khdm.active { background:var(--green); border-color:var(--green); color:#fff; }
+.day-btn.btn-mk { background:var(--red-soft); border-color:rgba(218,54,51,.3); color:var(--red-bright); }
+.day-btn.btn-mk:hover,.cal-day.absent .day-btn.btn-mk.active { background:var(--red); border-color:var(--red); color:#fff; }
+
+/* ─── SUMMARY ────────────────────────────────── */
+.summary-section { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.4rem; }
+.summary-row { display:grid; grid-template-columns:1fr 1fr 1.5fr; gap:1rem; margin-bottom:.8rem; }
+.summary-item { display:flex; flex-direction:column; gap:4px; }
+.summary-label { font-size:.7rem; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:var(--text-muted); }
+.summary-value { font-family:var(--font-display); font-size:1.6rem; font-style:italic; line-height:1; }
+.khdm-color   { color:var(--green-bright); }
+.absent-color { color:var(--red-bright); }
+.pay-color    { color:var(--accent); }
+.main-summary .summary-value { font-size:1.8rem; }
+.calc-formula { font-size:.8rem; color:var(--text-muted); padding-top:.7rem; border-top:1px solid var(--border-light); font-style:italic; }
+
+/* ─── ADD EMP MODAL ──────────────────────────── */
+.add-emp-modal { max-width:600px; }
+.add-emp-header { display:flex; align-items:center; gap:16px; margin-bottom:1.8rem; padding-right:2.5rem; }
+.add-emp-icon {
+  width:52px; height:52px; border-radius:var(--radius-md);
+  background:var(--accent-soft); border:1px solid rgba(240,165,0,.2);
+  display:grid; place-items:center; color:var(--accent); flex-shrink:0;
+}
+.add-emp-title { font-family:var(--font-display); font-size:1.3rem; color:var(--text-primary); font-style:italic; }
+.add-emp-sub { font-size:.8rem; color:var(--text-muted); margin-top:2px; }
+.add-emp-form { display:flex; flex-direction:column; gap:1rem; }
+.form-row-2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.form-group { display:flex; flex-direction:column; gap:.4rem; }
+.form-error { font-size:.82rem; color:var(--red-bright); min-height:1rem; }
+.form-actions { display:flex; gap:.75rem; justify-content:flex-end; padding-top:.5rem; border-top:1px solid var(--border-light); margin-top:.5rem; }
+
+/* ─── NO RESULTS ─────────────────────────────── */
+.no-results { text-align:center; padding:3rem; color:var(--text-muted); font-size:.9rem; }
+
+/* ─── RESPONSIVE ─────────────────────────────── */
+@media (max-width:700px) {
+  .app-header { padding:0 .8rem; height:auto; padding-top:.6rem; padding-bottom:.6rem; flex-wrap:wrap; gap:.5rem; }
+  .header-right { gap:6px; }
+  .upload-btn span, .save-btn span { display:none; }
+  .app-main { padding:1rem 1rem 3rem; }
+  .kpi-grid { grid-template-columns:1fr 1fr; }
+  .toolbar { flex-direction:column; align-items:stretch; }
+  .search-wrap { max-width:100%; }
+  .modal { padding:1.4rem; }
+  .summary-row { grid-template-columns:1fr 1fr; }
+  .main-summary { grid-column:1/-1; }
+  .form-row-2 { grid-template-columns:1fr; }
+  .modal-header { flex-direction:column; }
+}
+    </style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="login-logo"><img class="login-brand-logo" src="str.png" alt="Logo STR ALLAMI" /></div>
+    <h1 class="login-title">STR ALLAMI</h1>
+    <p class="login-sub">Transport &amp; Logistique — Connexion requise</p>
+    <div class="login-form">
+      <div class="login-field">
+        <label class="field-label" for="loginUser">Identifiant</label>
+        <input type="text" id="loginUser" class="form-input" placeholder="directeur" autocomplete="username"/>
+      </div>
+      <div class="login-field">
+        <label class="field-label" for="loginPass">Mot de passe</label>
+        <input type="password" id="loginPass" class="form-input" placeholder="••••••••" autocomplete="current-password"/>
+      </div>
+      <div class="login-error" id="loginError"></div>
+      <button class="btn-primary login-submit" id="loginSubmit">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+        Se connecter
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- APP SHELL -->
+<div class="app-shell" id="appShell" style="display:none">
+
+  <header class="app-header">
+    <div class="header-left">
+      <img class="brand-logo" src="str.png" alt="Logo STR ALLAMI" />
+      <div class="header-titles">
+        <span class="header-company">STR ALLAMI - Transport et Logistique</span>
+        <span class="header-sub">Gestion · Pointage · Salaires</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="month-badge" id="currentMonthBadge"></div>
+      <button class="upload-btn save-btn" id="saveListBtn" style="display:none" title="Sauvegarder la liste du personnel">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Sauvegarder Liste
+      </button>
+      <button class="upload-btn export-btn" id="exportBtn" style="display:none" title="Exporter l'Ordre de Virement">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Ordre de Virement
+      </button>
+      <label class="upload-btn" for="fileInput" title="Charger le fichier Excel">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Charger Excel
+      </label>
+      <button class="btn-add-emp" id="addEmpBtn" style="display:none" title="Ajouter un nouveau personnel">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Nouveau Personnel
+      </button>
+      <button class="upload-btn logout-btn" id="logoutBtn" title="Déconnexion">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      </button>
+      <input type="file" id="fileInput" accept=".xlsx,.xls" hidden/>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M9 7h6M9 11h4"/></svg>
+      </div>
+      <h2>Aucun fichier chargé</h2>
+      <p>Cliquez sur <strong>Charger Excel</strong> pour importer<br/>le fichier du personnel.</p>
+      <label class="btn-primary" for="fileInput">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Importer le fichier
+      </label>
+    </div>
+
+    <div class="dashboard" id="dashboard" style="display:none">
+      <div class="kpi-grid" id="kpiGrid"></div>
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="searchInput" class="search-input" placeholder="Rechercher par Nom, CIN, Fonction…"/>
+          <button class="search-clear" id="searchClear" style="display:none" title="Effacer">&#x2715;</button>
+        </div>
+        <div class="filter-info" id="filterInfo"></div>
+      </div>
+      <div class="sections-container" id="sectionsContainer"></div>
+    </div>
+
+  </main>
+</div><!-- /app-shell -->
+
+<!-- MODAL PROFIL EMPLOYE -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="employeeModal">
+    <button class="modal-close" id="modalClose" title="Fermer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="modal-header">
+      <div class="modal-avatar" id="modalAvatar"></div>
+      <div class="modal-info">
+        <h2 id="modalName"></h2>
+        <span class="modal-fonction" id="modalFonction"></span>
+        <div class="modal-details">
+          <span id="modalCIN"></span>
+          <span id="modalCNSS"></span>
+          <span id="modalRIB"></span>
+        </div>
+      </div>
+    </div>
+    <div class="salary-section">
+      <label class="field-label">Salaire Mensuel (DH)</label>
+      <div class="salary-input-row">
+        <input type="number" id="salaryInput" class="form-input" placeholder="Ex: 4000" min="0"/>
+        <span class="salary-unit">DH / mois</span>
+      </div>
+      <div class="salary-calc">
+        Salaire journalier : <strong id="dailySalary">--</strong>
+        <span class="calc-rule">(/ 26 jours)</span>
+      </div>
+    </div>
+    <div class="bank-rib-section">
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="field-label" for="bankSelect">Banque</label>
+          <select id="bankSelect" class="form-input form-select">
+            <option value="">-- Selectionner --</option>
+            <option value="Attijariwafa Bank">Attijariwafa Bank</option>
+            <option value="Banque Populaire">Banque Populaire</option>
+            <option value="Bank of Africa (BMCE)">Bank of Africa (BMCE)</option>
+            <option value="CIH Bank">CIH Bank</option>
+            <option value="Société Générale Maroc">Société Générale Maroc</option>
+            <option value="Crédit Agricole du Maroc">Crédit Agricole du Maroc</option>
+            <option value="BMCI">BMCI</option>
+            <option value="Crédit du Maroc">Crédit du Maroc</option>
+            <option value="Al Barid Bank">Al Barid Bank</option>
+            <option value="CFG Bank">CFG Bank</option>
+            <option value="Umnia Bank">Umnia Bank</option>
+            <option value="Bank Assafa">Bank Assafa</option>
+            <option value="Autre">Autre</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="ribInput">RIB (Releve d'Identite Bancaire)</label>
+          <input type="text" id="ribInput" class="form-input" placeholder="Ex: 007 780 0001234567..."/>
+        </div>
+      </div>
+    </div>
+    <div class="pointage-section">
+      <div class="pointage-header">
+        <button class="month-nav" id="prevMonth">&#8249;</button>
+        <h3 id="calendarTitle"></h3>
+        <button class="month-nav" id="nextMonth">&#8250;</button>
+      </div>
+      <div class="calendar-legend">
+        <span class="legend-khdm">&#9679; KHDM &mdash; Present</span>
+        <span class="legend-mk">&#9679; MKHDMCH &mdash; Absent</span>
+      </div>
+      <div class="calendar-grid" id="calendarGrid"></div>
+    </div>
+    <div class="summary-section">
+      <div class="summary-row">
+        <div class="summary-item">
+          <span class="summary-label">Jours travailles</span>
+          <span class="summary-value khdm-color" id="summaryKhdm">0</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Absences</span>
+          <span class="summary-value absent-color" id="summaryAbsent">0</span>
+        </div>
+        <div class="summary-item main-summary">
+          <span class="summary-label">Salaire a payer</span>
+          <span class="summary-value pay-color" id="summaryPay">-- DH</span>
+        </div>
+      </div>
+      <div class="calc-formula" id="calcFormula"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL AJOUT EMPLOYE -->
+<div class="modal-overlay" id="addEmpOverlay">
+  <div class="modal add-emp-modal">
+    <button class="modal-close" id="addEmpClose" title="Fermer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <div class="add-emp-header">
+      <div class="add-emp-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><line x1="19" y1="11" x2="19" y2="17"/><line x1="16" y1="14" x2="22" y2="14"/></svg>
+      </div>
+      <div>
+        <h2 class="add-emp-title">Nouveau Personnel</h2>
+        <p class="add-emp-sub">Remplissez les informations de l'employe</p>
+      </div>
+    </div>
+    <div class="add-emp-form">
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="field-label" for="newName">Nom et Prenom <span class="req">*</span></label>
+          <input type="text" id="newName" class="form-input" placeholder="Ex: Mohammed Alami"/>
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="newFonction">Fonction / Poste <span class="req">*</span></label>
+          <select id="newFonction" class="form-input form-select">
+            <option value="">-- Selectionner --</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="field-label" for="newCIN">N CIN</label>
+          <input type="text" id="newCIN" class="form-input" placeholder="Ex: AB123456"/>
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="newCNSS">N CNSS</label>
+          <input type="text" id="newCNSS" class="form-input" placeholder="Ex: 1234567"/>
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="field-label" for="newSalary">Salaire Mensuel (DH)</label>
+          <input type="number" id="newSalary" class="form-input" placeholder="Ex: 4000" min="0"/>
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="newBank">Banque</label>
+          <select id="newBank" class="form-input form-select">
+            <option value="">-- Selectionner --</option>
+            <option value="Attijariwafa Bank">Attijariwafa Bank</option>
+            <option value="Banque Populaire">Banque Populaire</option>
+            <option value="Bank of Africa (BMCE)">Bank of Africa (BMCE)</option>
+            <option value="CIH Bank">CIH Bank</option>
+            <option value="Société Générale Maroc">Société Générale Maroc</option>
+            <option value="Crédit Agricole du Maroc">Crédit Agricole du Maroc</option>
+            <option value="BMCI">BMCI</option>
+            <option value="Crédit du Maroc">Crédit du Maroc</option>
+            <option value="Al Barid Bank">Al Barid Bank</option>
+            <option value="CFG Bank">CFG Bank</option>
+            <option value="Umnia Bank">Umnia Bank</option>
+            <option value="Bank Assafa">Bank Assafa</option>
+            <option value="Autre">Autre</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row-1">
+        <div class="form-group">
+          <label class="field-label" for="newRIB">RIB (Releve d'Identite Bancaire)</label>
+          <input type="text" id="newRIB" class="form-input" placeholder="Ex: 007 780 0001234567..."/>
+        </div>
+      </div>
+      <div class="form-error" id="addEmpError"></div>
+      <div class="form-actions">
+        <button class="btn-secondary" id="addEmpCancel">Annuler</button>
+        <button class="btn-primary" id="addEmpSubmit">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Ajouter l'employe
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
+<script>
+'use strict';
+
+const APP = {
+  employees: [],
+  current:   null,
+  calYear:   0,
+  calMonth:  0,
+};
+
+const EMPLOYEE_LIST_KEY = 'bni_employee_list';
+const MANUAL_KEY        = 'bni_manual_employees';
+
+function employeeId(emp) {
+  const id = String(emp.cin || emp.num || '').trim();
+  return id ? id.toLowerCase() : '';
+}
+function storageKey(emp) {
+  const id = employeeId(emp);
+  return id
+    ? 'bni_emp_' + id + '_' + slugify(emp.name)
+    : 'bni_emp_' + emp.num + '_' + slugify(emp.name);
+}
+function legacyStorageKey(emp) {
+  return 'bni_emp_' + emp.num + '_' + slugify(emp.name);
+}
+function slugify(str) {
+  return String(str || '').replace(/\s+/g, '_').toLowerCase().slice(0, 30);
+}
+function isFixedSalaryRole(emp) {
+  const fn = String(emp.fonction || '').trim().toUpperCase();
+  return /^(DIRECTEUR|CHEF DE CHANTIER|CHEF D'?EQUIPE)$/.test(fn);
+}
+function loadEmpData(emp) {
+  try {
+    const keys = [storageKey(emp)];
+    const legacy = legacyStorageKey(emp);
+    if (legacy !== keys[0]) keys.push(legacy);
+    for (const key of keys) {
+      const raw = localStorage.getItem(key);
+      if (!raw) continue;
+      const data = JSON.parse(raw);
+      if (key === legacy && keys[0] !== legacy) {
+        try { localStorage.setItem(keys[0], raw); } catch {}
+      }
+      return data;
+    }
+  } catch {}
+  return { salary: '', rib: '', bank: '', pointage: {} };
+}
+function saveEmpData(emp, data) {
+  try { localStorage.setItem(storageKey(emp), JSON.stringify(data)); }
+  catch (e) { console.warn('localStorage:', e); }
+}
+function loadStoredEmployees() {
+  try { return JSON.parse(localStorage.getItem(EMPLOYEE_LIST_KEY) || '[]'); }
+  catch { return []; }
+}
+function saveStoredEmployees(arr) {
+  try { localStorage.setItem(EMPLOYEE_LIST_KEY, JSON.stringify(arr)); }
+  catch (e) { console.warn('localStorage:', e); }
+}
+function loadManualEmployees() {
+  try { return JSON.parse(localStorage.getItem(MANUAL_KEY) || '[]'); }
+  catch { return []; }
+}
+function saveManualEmployees(arr) {
+  try { localStorage.setItem(MANUAL_KEY, JSON.stringify(arr)); }
+  catch (e) { console.warn('localStorage:', e); }
+}
+function mergeEmployeeLists(baseList, manualList) {
+  const seen = new Set();
+  const merged = [];
+  baseList.forEach(emp => {
+    const id = employeeId(emp);
+    if (!seen.has(id)) {
+      seen.add(id);
+      merged.push(emp);
+    }
+  });
+  manualList.forEach(emp => {
+    const id = employeeId(emp);
+    if (!seen.has(id)) {
+      seen.add(id);
+      merged.push(emp);
+    }
+  });
+  return merged;
+}
+
+function initAppState() {
+  const stored = loadStoredEmployees();
+  if (stored.length) {
+    APP.employees = stored;
+    if (checkAuth()) {
+      renderDashboard(document.getElementById('searchInput').value || '');
+    }
+  }
+}
+
+const AUTH = { user: 'sami', pass: 'sami2025', key: 'bni_auth' };
+
+function checkAuth()  { return sessionStorage.getItem(AUTH.key) === '1'; }
+function showApp() {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('appShell').style.display    = 'block';
+}
+function showLogin() {
+  document.getElementById('appShell').style.display    = 'none';
+  document.getElementById('loginScreen').style.display = 'flex';
+  sessionStorage.removeItem(AUTH.key);
+}
+function doLogin() {
+  const u    = document.getElementById('loginUser').value.trim();
+  const p    = document.getElementById('loginPass').value;
+  const card = document.querySelector('.login-card');
+  const err  = document.getElementById('loginError');
+  if (u === AUTH.user && p === AUTH.pass) {
+    sessionStorage.setItem(AUTH.key, '1');
+    showApp();
+    initAppState();
+    err.textContent = '';
+  } else {
+    err.textContent = 'Identifiant ou mot de passe incorrect.';
+    card.classList.remove('error');
+    void card.offsetWidth;
+    card.classList.add('error');
+  }
+}
+document.getElementById('loginSubmit').addEventListener('click', doLogin);
+document.getElementById('loginPass').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+document.getElementById('loginUser').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('loginPass').focus(); });
+document.getElementById('logoutBtn').addEventListener('click', () => { if (confirm('Se deconnecter ?')) showLogin(); });
+
+if (checkAuth()) { showApp(); initAppState(); } else { showLogin(); }
+
+const MOIS_FR = ['Janvier','Fevrier','Mars','Avril','Mai','Juin',
+                 'Juillet','Aout','Septembre','Octobre','Novembre','Decembre'];
+
+function initHeader() {
+  const now = new Date();
+  document.getElementById('currentMonthBadge').textContent =
+    MOIS_FR[now.getMonth()] + ' ' + now.getFullYear();
+}
+initHeader();
+
+document.getElementById('fileInput').addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    try {
+      const workbook = XLSX.read(ev.target.result, { type: 'binary' });
+      const sheet    = workbook.Sheets[workbook.SheetNames[0]];
+      const rows     = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
+
+      const fromExcel = [];
+      for (let i = 5; i < rows.length; i++) {
+        const r    = rows[i];
+        const num  = String(r[0] || '').trim();
+        const name = String(r[1] || '').trim();
+        if (!num || !name) continue;
+        fromExcel.push({
+          num:      num,
+          name:     name,
+          fonction: String(r[2] || 'Sans Fonction').trim(),
+          cin:      String(r[3] || '').trim(),
+          cnss:     String(r[4] || '').trim(),
+          adresse:  String(r[5] || '').trim(),
+          rib:      '',
+          isNew:    false,
+        });
+      }
+      if (fromExcel.length === 0) {
+        alert('Aucun employe trouve. Verifiez que les donnees demarrent a la ligne 6.');
+        return;
+      }
+      const manual = loadManualEmployees();
+      APP.employees = mergeEmployeeLists(fromExcel, manual);
+      saveStoredEmployees(APP.employees);
+      renderDashboard();
+    } catch (err) {
+      alert('Erreur lors de la lecture du fichier : ' + err.message);
+      console.error(err);
+    }
+  };
+  reader.readAsBinaryString(file);
+  this.value = '';
+});
+
+function renderDashboard(filter) {
+  document.getElementById('emptyState').style.display  = 'none';
+  document.getElementById('dashboard').style.display   = 'block';
+  ['exportBtn','saveListBtn','addEmpBtn'].forEach(id => {
+    document.getElementById(id).style.display = '';
+  });
+
+  const q = (filter || '').toLowerCase();
+  const list = q
+    ? APP.employees.filter(e =>
+        e.name.toLowerCase().includes(q) ||
+        e.fonction.toLowerCase().includes(q) ||
+        e.cin.toLowerCase().includes(q) ||
+        e.num.toLowerCase().includes(q))
+    : APP.employees;
+
+  renderKPIs(list, q);
+
+  const grouped   = groupBy(list, 'fonction');
+  const container = document.getElementById('sectionsContainer');
+  container.innerHTML = '';
+
+  const filterInfo = document.getElementById('filterInfo');
+  filterInfo.textContent = q ? (list.length + ' résultat(s) pour "' + filter + '"') : '';
+
+  if (list.length === 0) {
+    container.innerHTML = '<div class="no-results">Aucun resultat pour cette recherche.</div>';
+    return;
+  }
+
+  Object.entries(grouped).forEach(([fonction, employees], idx) => {
+    const section = document.createElement('div');
+    section.className = 'section-block';
+    section.style.animationDelay = (idx * 40) + 'ms';
+    section.innerHTML =
+      '<div class="section-title">' +
+        '<span class="section-title-text">Section ' + escHtml(fonction) + '</span>' +
+        '<span class="section-count">' + employees.length + '</span>' +
+        '<span class="section-line"></span>' +
+      '</div>' +
+      '<div class="employees-grid">' +
+        employees.map(emp => {
+          const d       = loadEmpData(emp);
+          const monthly = parseFloat(d.salary) || 0;
+          return '<div class="employee-card' + (emp.isNew ? ' is-new' : '') + '" data-num="' + escHtml(emp.num) + '">' +
+            '<div class="card-avatar">' + initiales(emp.name) + '</div>' +
+            '<div class="card-info">' +
+              '<div class="card-name">' + escHtml(emp.name) + (emp.isNew ? '<span class="card-new-badge">NOUVEAU</span>' : '') + '</div>' +
+              '<div class="card-num">N&#176; ' + escHtml(emp.num) + (monthly > 0 ? ' &nbsp;&#183;&nbsp; ' + formatDH(monthly) : '') + '</div>' +
+            '</div>' +
+            '<svg class="card-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>' +
+          '</div>';
+        }).join('') +
+      '</div>';
+    container.appendChild(section);
+  });
+
+  container.querySelectorAll('.employee-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const emp = APP.employees.find(e => e.num === card.dataset.num);
+      if (emp) openModal(emp);
+    });
+  });
+}
+
+function renderKPIs(list, q) {
+  const now = new Date();
+  const y   = now.getFullYear();
+  const m   = now.getMonth();
+
+  const total = APP.employees.length;
+  let actifs = 0;
+  let totalPay = 0;
+  APP.employees.forEach(emp => {
+    const khdm = countKhdmCurrentMonth(emp);
+    if (khdm > 0) actifs++;
+    const d      = loadEmpData(emp);
+    const salary = parseFloat(d.salary) || 0;
+    totalPay += (salary / 26) * khdm;
+  });
+
+  const nbSections = Object.keys(groupBy(APP.employees, 'fonction')).length;
+
+  const kpiGrid = document.getElementById('kpiGrid');
+  kpiGrid.innerHTML =
+    kpiCard('kpi-total', iconPersonnel(),   'Personnel Total',      total,            '') +
+    kpiCard('kpi-active', iconActif(),      'Actifs ce mois',       actifs,           actifs + '/' + total + ' employes') +
+    kpiCard('kpi-pay',   iconSalaire(),     'Total salaires a payer', formatDH(totalPay), MOIS_FR[m] + ' ' + y) +
+    kpiCard('kpi-sections', iconSection(), 'Fonctions / Sections', nbSections,        '');
+}
+
+function kpiCard(cls, icon, label, value, sub) {
+  return '<div class="kpi-card ' + cls + '" style="animation-delay:' + (['kpi-total','kpi-active','kpi-pay','kpi-sections'].indexOf(cls)*60) + 'ms">' +
+    '<div class="kpi-icon">' + icon + '</div>' +
+    '<div class="kpi-label">' + label + '</div>' +
+    '<div class="kpi-value">' + value + '</div>' +
+    (sub ? '<div class="kpi-sub">' + sub + '</div>' : '') +
+  '</div>';
+}
+
+function iconPersonnel() {
+  return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
+}
+function iconActif() {
+  return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>';
+}
+function iconSalaire() {
+  return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>';
+}
+function iconSection() {
+  return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>';
+}
+
+function countKhdmCurrentMonth(emp) {
+  if (isFixedSalaryRole(emp)) {
+    const d = loadEmpData(emp);
+    return parseFloat(d.salary) > 0 ? 26 : 0;
+  }
+  const now = new Date();
+  const y   = now.getFullYear();
+  const m   = now.getMonth();
+  const dim = new Date(y, m + 1, 0).getDate();
+  const d   = loadEmpData(emp);
+  let count = 0;
+  for (let day = 1; day <= dim; day++) {
+    if (d.pointage[y + '-' + m + '-' + day] === 'khdm') count++;
+  }
+  return count;
+}
+
+document.getElementById('searchInput').addEventListener('input', function() {
+  const v = this.value;
+  document.getElementById('searchClear').style.display = v ? '' : 'none';
+  if (APP.employees.length) renderDashboard(v);
+});
+document.getElementById('searchClear').addEventListener('click', function() {
+  document.getElementById('searchInput').value = '';
+  this.style.display = 'none';
+  if (APP.employees.length) renderDashboard('');
+});
+
+function openModal(emp) {
+  APP.current  = emp;
+  const now    = new Date();
+  APP.calYear  = now.getFullYear();
+  APP.calMonth = now.getMonth();
+
+  const data = loadEmpData(emp);
+  const rib = data.rib || emp.rib || '';
+
+  document.getElementById('modalAvatar').textContent   = initiales(emp.name);
+  document.getElementById('modalName').textContent     = emp.name;
+  document.getElementById('modalFonction').textContent = emp.fonction;
+  document.getElementById('modalCIN').textContent      = emp.cin  ? 'CIN: '  + emp.cin  : '';
+  document.getElementById('modalCNSS').textContent     = emp.cnss ? 'CNSS: ' + emp.cnss : '';
+  document.getElementById('modalRIB').textContent      = rib      ? 'RIB: '  + rib      : '';
+
+  document.getElementById('salaryInput').value = data.salary || '';
+  document.getElementById('bankSelect').value = data.bank || '';
+  document.getElementById('ribInput').value = data.rib || '';
+  updateSalaryCalc(data.salary);
+  renderCalendar();
+  document.getElementById('modalOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+  APP.current = null;
+  if (APP.employees.length) renderKPIs(APP.employees, '');
+}
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.getElementById('modalOverlay').addEventListener('click', function(e) { if (e.target === this) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeEmpModal(); closeModal(); } });
+
+function updateSalaryCalc(val) {
+  const monthly = parseFloat(val) || 0;
+  const daily   = monthly / 26;
+  document.getElementById('dailySalary').textContent = monthly > 0 ? formatDH(daily) : '--';
+  updateSummary();
+}
+document.getElementById('salaryInput').addEventListener('input', function() {
+  if (!APP.current) return;
+  const data = loadEmpData(APP.current);
+  data.salary = this.value;
+  saveEmpData(APP.current, data);
+  updateSalaryCalc(this.value);
+});
+document.getElementById('bankSelect').addEventListener('change', function() {
+  if (!APP.current) return;
+  const data = loadEmpData(APP.current);
+  data.bank = this.value;
+  saveEmpData(APP.current, data);
+});
+document.getElementById('ribInput').addEventListener('input', function() {
+  if (!APP.current) return;
+  const data = loadEmpData(APP.current);
+  data.rib = this.value;
+  saveEmpData(APP.current, data);
+});
+
+const JOURS = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+
+function renderCalendar() {
+  if (!APP.current) return;
+  const data    = loadEmpData(APP.current);
+  const today   = new Date();
+  const y = APP.calYear, m = APP.calMonth;
+  const fixed   = isFixedSalaryRole(APP.current);
+
+  document.getElementById('calendarTitle').textContent = fixed ? 'Statut : Salaire Fixe (Mensuel)' : MOIS_FR[m] + ' ' + y;
+
+  const section = document.querySelector('.pointage-section');
+  const header  = section.querySelector('.pointage-header');
+  const legend  = section.querySelector('.calendar-legend');
+  const grid    = document.getElementById('calendarGrid');
+
+  if (fixed) {
+    header.style.display = 'none';
+    legend.style.display = 'none';
+    grid.innerHTML = '<div class="fixed-salary-message">Statut : Salaire Fixe (Mensuel)</div>';
+    grid.classList.add('fixed-salary');
+    updateSummary();
+    return;
+  }
+
+  header.style.display = '';
+  legend.style.display = '';
+  grid.classList.remove('fixed-salary');
+  grid.innerHTML = '';
+
+  const firstDay    = new Date(y, m, 1).getDay();
+  const daysInMonth = new Date(y, m + 1, 0).getDate();
+  const offset      = (firstDay === 0) ? 6 : firstDay - 1;
+
+  JOURS.forEach(j => {
+    const d = document.createElement('div');
+    d.className = 'cal-dow';
+    d.textContent = j;
+    grid.appendChild(d);
+  });
+
+  for (let i = 0; i < offset; i++) {
+    const blank = document.createElement('div');
+    blank.className = 'cal-day empty';
+    grid.appendChild(blank);
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const dateKey = y + '-' + m + '-' + day;
+    const status  = data.pointage[dateKey] || '';
+    const isToday = (y === today.getFullYear() && m === today.getMonth() && day === today.getDate());
+
+    const cell = document.createElement('div');
+    cell.className = 'cal-day' + (status === 'khdm' ? ' khdm' : '') + (status === 'absent' ? ' absent' : '') + (isToday ? ' today' : '');
+    cell.innerHTML =
+      '<span class="day-num">' + day + '</span>' +
+      '<div class="day-btns">' +
+        '<button class="day-btn btn-khdm' + (status==='khdm'?' active':'') + '" data-date="' + dateKey + '" data-status="khdm">KHDM</button>' +
+        '<button class="day-btn btn-mk' +   (status==='absent'?' active':'') + '" data-date="' + dateKey + '" data-status="absent">MKH</button>' +
+      '</div>';
+    grid.appendChild(cell);
+  }
+
+  grid.querySelectorAll('.day-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (!APP.current) return;
+      const d   = loadEmpData(APP.current);
+      const key = btn.dataset.date;
+      const val = btn.dataset.status;
+      d.pointage[key] = (d.pointage[key] === val) ? '' : val;
+      saveEmpData(APP.current, d);
+      renderCalendar();
+    });
+  });
+  updateSummary();
+}
+
+document.getElementById('prevMonth').addEventListener('click', () => {
+  APP.calMonth--;
+  if (APP.calMonth < 0) { APP.calMonth = 11; APP.calYear--; }
+  renderCalendar();
+});
+document.getElementById('nextMonth').addEventListener('click', () => {
+  APP.calMonth++;
+  if (APP.calMonth > 11) { APP.calMonth = 0; APP.calYear++; }
+  renderCalendar();
+});
+
+function updateSummary() {
+  if (!APP.current) return;
+  const data        = loadEmpData(APP.current);
+  const y = APP.calYear, m = APP.calMonth;
+  const daysInMonth = new Date(y, m + 1, 0).getDate();
+  let khdmCount = 0, absentCount = 0;
+  if (isFixedSalaryRole(APP.current)) {
+    khdmCount = parseFloat(data.salary) > 0 ? 26 : 0;
+    absentCount = 0;
+  } else {
+    for (let d = 1; d <= daysInMonth; d++) {
+      const v = data.pointage[y + '-' + m + '-' + d];
+      if (v === 'khdm')   khdmCount++;
+      if (v === 'absent') absentCount++;
+    }
+  }
+  const monthly = parseFloat(data.salary) || 0;
+  const daily   = monthly / 26;
+  const pay     = isFixedSalaryRole(APP.current) ? monthly : khdmCount * daily;
+
+  document.getElementById('summaryKhdm').textContent   = khdmCount;
+  document.getElementById('summaryAbsent').textContent = absentCount;
+  document.getElementById('summaryPay').textContent    = monthly > 0 ? formatDH(pay) : '-- DH';
+  document.getElementById('calcFormula').textContent   = monthly > 0
+    ? (isFixedSalaryRole(APP.current)
+        ? 'Salaire fixe: ' + formatDH(pay)
+        : khdmCount + ' jour(s) x ' + formatDH(daily) + ' = ' + formatDH(pay))
+    : 'Saisissez le salaire mensuel pour calculer automatiquement.';
+}
+
+document.getElementById('addEmpBtn').addEventListener('click', openAddEmpModal);
+document.getElementById('addEmpClose').addEventListener('click', closeEmpModal);
+document.getElementById('addEmpCancel').addEventListener('click', closeEmpModal);
+document.getElementById('addEmpOverlay').addEventListener('click', function(e) { if (e.target === this) closeEmpModal(); });
+document.getElementById('addEmpSubmit').addEventListener('click', submitNewEmployee);
+
+function openAddEmpModal() {
+  const fonctions = [...new Set(APP.employees.map(e => e.fonction))].sort();
+  const sel = document.getElementById('newFonction');
+  sel.innerHTML = '<option value="">-- Selectionner --</option>';
+  fonctions.forEach(f => {
+    const opt = document.createElement('option');
+    opt.value = f; opt.textContent = f;
+    sel.appendChild(opt);
+  });
+
+  ['newName','newCIN','newCNSS','newSalary','newBank','newRIB'].forEach(id => { document.getElementById(id).value = ''; });
+  sel.value = '';
+  document.getElementById('addEmpError').textContent = '';
+
+  document.getElementById('addEmpOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => document.getElementById('newName').focus(), 100);
+}
+
+function closeEmpModal() {
+  document.getElementById('addEmpOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function submitNewEmployee() {
+  const name     = document.getElementById('newName').value.trim();
+  const fonction = document.getElementById('newFonction').value.trim();
+  const cin      = document.getElementById('newCIN').value.trim();
+  const cnss     = document.getElementById('newCNSS').value.trim();
+  const salary   = document.getElementById('newSalary').value.trim();
+  const bank     = document.getElementById('newBank').value.trim();
+  const rib      = document.getElementById('newRIB').value.trim();
+  const errEl    = document.getElementById('addEmpError');
+
+  if (!name)     { errEl.textContent = 'Le Nom et Prenom est obligatoire.'; return; }
+  if (!fonction) { errEl.textContent = 'Veuillez selectionner une Fonction.'; return; }
+  errEl.textContent = '';
+
+  const maxNum = APP.employees.reduce((max, e) => {
+    const n = parseInt(e.num, 10);
+    return (isNaN(n) ? max : Math.max(max, n));
+  }, 0);
+  const newNum = String(maxNum + 1);
+
+  const newEmp = {
+    num:      newNum,
+    name:     name,
+    fonction: fonction,
+    cin:      cin,
+    cnss:     cnss,
+    adresse:  '',
+    rib:      rib,
+    isNew:    true,
+  };
+
+  APP.employees.push(newEmp);
+
+  const data = loadEmpData(newEmp);
+  data.salary   = salary || data.salary || '';
+  data.bank     = bank || data.bank || '';
+  data.rib      = rib || data.rib || '';
+  data.pointage = data.pointage || {};
+  if (salary || bank || rib) saveEmpData(newEmp, data);
+
+  const manual = loadManualEmployees();
+  const id = employeeId(newEmp);
+  if (!manual.some(e => employeeId(e) === id)) {
+    manual.push(newEmp);
+    saveManualEmployees(manual);
+  }
+
+  saveStoredEmployees(APP.employees);
+  closeEmpModal();
+  renderDashboard(document.getElementById('searchInput').value);
+}
+
+document.getElementById('saveListBtn').addEventListener('click', savePersonnelList);
+
+async function savePersonnelList() {
+  if (!APP.employees.length) { alert('Aucun employe a sauvegarder.'); return; }
+
+  const ExcelJS = window.ExcelJS;
+  const wb = new ExcelJS.Workbook();
+  wb.creator = 'BNI AMIR';
+  const ws = wb.addWorksheet('Liste Personnel');
+
+  const GOLD  = 'FFC8960C';
+  const WHITE = 'FFFFFFFF';
+  const LIGHT = 'FFF2F2F2';
+  const thin  = { style: 'thin', color: { argb: 'FF000000' } };
+  const allBorder = { top: thin, left: thin, bottom: thin, right: thin };
+
+  ws.columns = [
+    { key: 'A', width: 6  },
+    { key: 'B', width: 30 },
+    { key: 'C', width: 22 },
+    { key: 'D', width: 16 },
+    { key: 'E', width: 16 },
+    { key: 'F', width: 20 },
+    { key: 'G', width: 24 },
+  ];
+
+  ws.mergeCells('A1:G1');
+  ws.getRow(1).height = 24;
+  const t = ws.getCell('A1');
+  t.value = 'BNI AMIR — Liste du Personnel mise a jour';
+  t.font      = { name: 'Times New Roman', bold: true, size: 13 };
+  t.alignment = { horizontal: 'center', vertical: 'middle' };
+  t.fill      = { type: 'pattern', pattern: 'solid', fgColor: { argb: GOLD } };
+  t.border    = allBorder;
+
+  const now = new Date();
+  ws.mergeCells('A2:G2');
+  ws.getRow(2).height = 16;
+  const d2 = ws.getCell('A2');
+  d2.value = 'Genere le : ' + now.toLocaleDateString('fr-MA', { day:'2-digit', month:'2-digit', year:'numeric' });
+  d2.font      = { name: 'Times New Roman', size: 10, italic: true };
+  d2.alignment = { horizontal: 'center', vertical: 'middle' };
+  d2.border    = allBorder;
+
+  ws.getRow(3).height = 20;
+  const hdrs = ['N', 'Nom et Prenom', 'Fonction', 'N CIN', 'N CNSS', 'Adresse', 'RIB'];
+  ['A','B','C','D','E','F','G'].forEach((col, i) => {
+    const cell = ws.getCell(col + '3');
+    cell.value     = hdrs[i];
+    cell.font      = { name: 'Times New Roman', bold: true, size: 11 };
+    cell.alignment = { horizontal: 'center', vertical: 'middle' };
+    cell.fill      = { type: 'pattern', pattern: 'solid', fgColor: { argb: GOLD } };
+    cell.border    = allBorder;
+  });
+
+  APP.employees.forEach((emp, idx) => {
+    const rowNum  = 4 + idx;
+    const bg      = idx % 2 === 0 ? WHITE : LIGHT;
+    const empData = loadEmpData(emp);
+    const rib     = empData.rib || emp.rib || '';
+    ws.getRow(rowNum).height = 16;
+    const vals = [emp.num, emp.name, emp.fonction, emp.cin, emp.cnss, emp.adresse, rib];
+    ['A','B','C','D','E','F','G'].forEach((col, ci) => {
+      const cell = ws.getCell(col + rowNum);
+      cell.value     = vals[ci];
+      cell.font      = { name: 'Times New Roman', size: 10 };
+      cell.fill      = { type: 'pattern', pattern: 'solid', fgColor: { argb: bg } };
+      cell.border    = allBorder;
+      cell.alignment = { horizontal: ci === 0 ? 'center' : 'left', vertical: 'middle' };
+    });
+  });
+
+  const buf  = await wb.xlsx.writeBuffer();
+  const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  a.download = 'Liste_Personnel_BNI_AMIR_' +
+    String(now.getMonth()+1).padStart(2,'0') + '_' + now.getFullYear() + '.xlsx';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+document.getElementById('exportBtn').addEventListener('click', exportOrdreVirement);
+
+async function exportOrdreVirement() {
+  if (!APP.employees.length) { alert("Chargez d'abord le fichier du personnel."); return; }
+
+  const now = new Date();
+  const y   = now.getFullYear();
+  const m   = now.getMonth();
+
+  const rows = APP.employees.map(emp => {
+    const d        = loadEmpData(emp);
+    const monthly  = parseFloat(d.salary) || 0;
+    const daily    = monthly / 26;
+    const dim      = new Date(y, m + 1, 0).getDate();
+    let khdm = 0;
+    if (isFixedSalaryRole(emp)) {
+      khdm = monthly > 0 ? 26 : 0;
+    } else {
+      for (let day = 1; day <= dim; day++) {
+        if (d.pointage[y + '-' + m + '-' + day] === 'khdm') khdm++;
+      }
+    }
+    const net = isFixedSalaryRole(emp) ? monthly : monthly > 0 ? daily * khdm : 0;
+    const bank = d.bank || '';
+    const rib = d.rib || emp.rib || '';
+    return { num: emp.num, name: emp.name, fonction: emp.fonction, cin: emp.cin, bank, rib, monthly, khdm, net };
+  });
+
+  const ExcelJS = window.ExcelJS;
+  const wb = new ExcelJS.Workbook();
+  wb.creator = 'BNI AMIR';
+  const ws = wb.addWorksheet('Ordre de Virement');
+
+  ws.columns = [
+    { key: 'A', width: 6  },
+    { key: 'B', width: 28 },
+    { key: 'C', width: 20 },
+    { key: 'D', width: 14 },
+    { key: 'E', width: 20 },
+    { key: 'F', width: 28 },
+    { key: 'G', width: 16 },
+    { key: 'H', width: 13 },
+    { key: 'I', width: 18 },
+  ];
+
+  const thin      = { style: 'thin', color: { argb: 'FF000000' } };
+  const allBorder = { top: thin, left: thin, bottom: thin, right: thin };
+  const GOLD  = 'FFC8960C';
+  const WHITE = 'FFFFFFFF';
+  const LIGHT = 'FFF2F2F2';
+  const dateLabel = now.toLocaleDateString('fr-MA', { day:'2-digit', month:'2-digit', year:'numeric' });
+
+  function hStyle(bold, size, hAlign) {
+    return { font: { name: 'Times New Roman', bold, size }, alignment: { horizontal: hAlign||'center', vertical: 'middle', wrapText: true } };
+  }
+
+  ws.mergeCells('A1:H1'); ws.getRow(1).height = 26;
+  const c1 = ws.getCell('A1');
+  c1.value = 'Projet : Travaux chargement et transport phosphate et sterile au site BENI-AMEER';
+  Object.assign(c1, hStyle(true, 11, 'center'));
+  c1.fill = { type:'pattern', pattern:'solid', fgColor:{ argb: GOLD } };
+  c1.border = allBorder;
+
+  ws.mergeCells('A2:F2'); ws.mergeCells('G2:H2'); ws.getRow(2).height = 18;
+  const c2a = ws.getCell('A2');
+  c2a.value = 'Objet : Ordre de virement ' + String(m+1).padStart(2,'0') + '/' + y;
+  Object.assign(c2a, hStyle(true, 10, 'center')); c2a.border = allBorder;
+  const c2b = ws.getCell('G2');
+  c2b.value = 'MOIS ' + String(m+1).padStart(2,'0') + '/' + String(y).slice(-2);
+  Object.assign(c2b, hStyle(true, 10, 'center')); c2b.border = allBorder;
+
+  ws.mergeCells('A3:H3'); ws.getRow(3).height = 18;
+  const c3 = ws.getCell('A3');
+  c3.value = 'Chef de projet : Mr. MOHAMMED MAAROUF';
+  Object.assign(c3, hStyle(true, 10, 'left')); c3.border = allBorder;
+
+  ws.mergeCells('A4:H4'); ws.getRow(4).height = 18;
+  const c4 = ws.getCell('A4');
+  c4.value = 'N. Contrat : 3900022516          Le ' + dateLabel;
+  Object.assign(c4, hStyle(false, 10, 'left')); c4.border = allBorder;
+
+  ws.getRow(5).height = 22;
+  const hdrs = [
+    { col:'A', label:'N' }, { col:'B', label:'Nom et Prenom' },
+    { col:'C', label:'Fonction' }, { col:'D', label:'N CIN' },
+    { col:'E', label:'Banque' }, { col:'F', label:'RIB' },
+    { col:'G', label:'Salaire Mensuel (DH)' },
+    { col:'H', label:'Jours Travailles' },
+    { col:'I', label:'Salaire Net a Payer (DH)' },
+  ];
+  hdrs.forEach(h => {
+    const cell = ws.getCell(h.col + '5');
+    cell.value = h.label;
+    cell.font      = { name:'Times New Roman', bold:true, size:11 };
+    cell.alignment = { horizontal:'center', vertical:'middle', wrapText:true };
+    cell.fill      = { type:'pattern', pattern:'solid', fgColor:{ argb: GOLD } };
+    cell.border    = allBorder;
+  });
+
+  let totalNet = 0;
+  rows.forEach((emp, i) => {
+    const rowNum = 6 + i;
+    const bg     = i % 2 === 1 ? LIGHT : WHITE;
+    ws.getRow(rowNum).height = 17;
+    const vals = [emp.num, emp.name, emp.fonction, emp.cin, emp.bank, emp.rib, emp.monthly, emp.khdm, emp.net];
+    ['A','B','C','D','E','F','G','H','I'].forEach((col, ci) => {
+      const cell = ws.getCell(col + rowNum);
+      cell.value  = vals[ci];
+      cell.font   = { name:'Times New Roman', size:10 };
+      cell.fill   = { type:'pattern', pattern:'solid', fgColor:{ argb: bg } };
+      cell.border = allBorder;
+      if (ci === 0 || ci >= 6) {
+        cell.alignment = { horizontal:'center', vertical:'middle' };
+        if (ci === 6) cell.numFmt = '#,##0.00';
+        if (ci === 8 && emp.monthly > 0) {
+          cell.value  = { formula: 'G' + rowNum + '/26*H' + rowNum, result: emp.net };
+          cell.numFmt = '#,##0.00';
+        }
+      } else {
+        cell.alignment = { horizontal:'left', vertical:'middle' };
+      }
+    });
+    totalNet += emp.net;
+  });
+
+  const totalRow = 6 + rows.length;
+  ws.getRow(totalRow).height = 20;
+  ws.mergeCells('A' + totalRow + ':G' + totalRow);
+  const tLabel = ws.getCell('A' + totalRow);
+  tLabel.value     = 'TOTAL NET A PAYER';
+  tLabel.font      = { name:'Times New Roman', bold:true, size:11 };
+  tLabel.alignment = { horizontal:'right', vertical:'middle' };
+  tLabel.fill      = { type:'pattern', pattern:'solid', fgColor:{ argb: GOLD } };
+  tLabel.border    = allBorder;
+  const tVal = ws.getCell('H' + totalRow);
+  tVal.value     = { formula: 'SUM(H6:H' + (totalRow-1) + ')', result: totalNet };
+  tVal.font      = { name:'Times New Roman', bold:true, size:12 };
+  tVal.alignment = { horizontal:'center', vertical:'middle' };
+  tVal.fill      = { type:'pattern', pattern:'solid', fgColor:{ argb: GOLD } };
+  tVal.border    = allBorder;
+  tVal.numFmt    = '#,##0.00';
+
+  const buf  = await wb.xlsx.writeBuffer();
+  const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  a.download = 'Ordre_Virement_BNI_AMIR_' + String(m+1).padStart(2,'0') + '_' + y + '.xlsx';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function groupBy(arr, key) {
+  return arr.reduce((acc, item) => {
+    const g = item[key] || 'Autre';
+    if (!acc[g]) acc[g] = [];
+    acc[g].push(item);
+    return acc;
+  }, {});
+}
+function initiales(name) {
+  const parts = String(name).trim().split(/\s+/);
+  if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+  return (parts[0][0] || '?').toUpperCase();
+}
+function formatDH(n) {
+  return n.toLocaleString('fr-MA', { minimumFractionDigits:2, maximumFractionDigits:2 }) + ' DH';
+}
+function escHtml(str) {
+  return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+</script>
+</body>
+</html>
